@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zimus Auto Care | Professional Vehicle Repair & Maintenance</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- EMERGENCY TOP BANNER -->
+    <div class="emergency-banner">
+        <div class="container banner-flex">
+            <p><i class="fa-solid fa-triangle-exclamation"></i> Stranded? Need Urgent Roadside Assistance or Towing?</p>
+            <a href="tel:+1234567890" class="emergency-btn"><i class="fa-solid fa-phone"></i> Call Emergency Line</a>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="main-header">
+        <div class="container header-flex">
+           <div class="logo">
+    <a href="#">ZIMUS <span>AUTO CARE</span></a>
+</div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#services">Services</a>
+                <a href="#booking">Book Appointment</a>
+                <a href="#gallery">Our Work</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Elite Care For Your Vehicle</h1>
+                <p>From complex engine rebuilds to advanced computer diagnostics, we deliver elite-level craftsmanship to keep you moving safely.</p>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn btn-primary">Book an Appointment</a>
+                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES GRID SECTION -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Professional diagnostics and heavy mechanical work handled by master technicians.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-car-battery"></i></div>
+                    <h3>Computer Diagnostics</h3>
+                    <p>Advanced OBD2 interface scans to map out complex automotive and electrical system errors accurately.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+                    <h3>Engine Overhauls</h3>
+                    <p>Complete precision teardowns, cylinder head resurfacing, timing mechanics, and custom rebuild tuning.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h3>Routine Maintenance</h3>
+                    <p>Premium fluid flushes, elite oil updates, filter system transitions, and bumper-to-bumper safety checks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SYSTEM SECTION -->
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <div class="booking-wrapper">
+                <div class="booking-info">
+                    <h2>Schedule Service</h2>
+                    <p>Book your dynamic time slot below. Our system dynamically updates to keep processing smooth and rapid.</p>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Visiting Hours</h4>
+                            <p>Monday – Saturday: 8:00 AM – 8:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Multi-Step Form UI -->
+                <div class="booking-form-container">
+                    <form id="bookingForm" onsubmit="event.preventDefault();">
+                        <div class="form-step active" id="step1">
+                            <h3>Step 1: Vehicle Information</h3>
+                            <div class="form-group">
+                                <label for="carMake">Vehicle Make & Model</label>
+                                <input type="text" id="carMake" placeholder="e.g. Mercedes-Benz C300" required>
+                            </div>
+                            <button type="button" class="btn btn-primary next-btn" onclick="nextStep(2)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+
+                        <div class="form-step" id="step2">
+                            <h3>Step 2: Choose Service & Time</h3>
+                            <div class="form-group">
+                                <label for="serviceType">Select Required Service</label>
+                                <select id="serviceType" required>
+                                    <option value="">-- Choose Option --</option>
+                                    <option value="diagnostics">Computer Diagnostics</option>
+                                    <option value="engine">Engine Overhaul</option>
+                                    <option value="routine">Routine Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingDate">Preferred Date</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-secondary" onclick="nextStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step3">
+                            <h3>Step 3: Contact Details</h3>
+                            <div class="form-group">
+                                <label for="clientName">Full Name</label>
+                                <input type="text" id="clientName" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Phone Number</label>
+                                <input type="tel" id="clientPhone" placeholder="Your Phone Number" required>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-secondary" onclick="nextStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="submit" class="btn btn-accent">Confirm Booking <i class="fa-solid fa-check"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="successMessage" class="success-message hidden">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3>Appointment Confirmed!</h3>
+                        <p>Your demo simulation booking is complete. We'll see you at your selected time slot.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY PORTFOLIO SECTION -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Portfolio</h2>
+                <p>Real, high-tier mechanical proof from our master workshop floor.</p>
+            </div>
+            
+            <!-- Filter Grid -->
+            <div class="gallery-grid">
+                <!-- Image 1: Diagnostics -->
+                <div class="gallery-item">
+                    <img src="assets/diagnostics.jpg" alt="OBD2 Diagnostic Interface Matrix">
+                    <div class="gallery-overlay">
+                        <span>High-Tech System Diagnostics</span>
+                    </div>
+                </div>
+                <!-- Image 2: Knolled Engine Parts -->
+                <div class="gallery-item">
+                    <img src="assets/engine-teardown.jpg" alt="Engine block and precision layout internals">
+                    <div class="gallery-overlay">
+                        <span>Precision Engine Assembly</span>
+                    </div>
+                </div>
+                <!-- Image 3: Cylinder Head / Timing Belt -->
+                <div class="gallery-item">
+                    <img src="assets/camshaft-work.jpg" alt="Open engine block valve alignment">
+                    <div class="gallery-overlay">
+                        <span>Camshaft Calibration & Repair</span>
+                    </div>
+                </div>
+                <!-- Image 4: Master Tools Storage -->
+                <div class="gallery-item">
+                    <img src="assets/tools-rack.jpg" alt="Organized professional socket sets">
+                    <div class="gallery-overlay">
+                        <span>Meticulous Toolkit Maintenance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS & TESTIMONIALS SECTION -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Drivers Say</h2>
+                <p>Read transparent feedback from owners of high-performance vehicles.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Diagnosed an electrical routing glitch on my Mercedes instrument cluster that two other local repair garages completely missed. Absolute genius."</p>
+                    <h4>- Marcus V. (C-Class Owner)</h4>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"The block rebuild execution on my engine timing project was flawless. Very transparent, incredibly swift turnaround, and absolute factory performance specs."</p>
+                    <h4>- David K. (Performance Tuning Enthusiast)</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you service vehicle models outside of luxury German brands?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. While we hold elite certifications for intricate complex diagnostic components on Mercedes and other European brands, our master mechanical bay tools fit all premium passenger vehicles, trucks, and high-performance imports.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does a full diagnostic scan analysis require?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most initial OBD2 hardware diagnostic sweeps and electrical interface validations are completed within 45 to 90 minutes, providing full performance error layout reports.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- FOOTER ZONE -->
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>ZIMUS <span>AUTO CARE</span></h3>
+            <p>Reliable automotive repairs, precision diagnostics, and full vehicle maintenance services.</p>
+        </div>
+        <div>
+            <h4>Visiting Hours</h4>
+            <p>Mon - Sat: 8:00 AM - 8:00 PM</p>
+            <p>Sunday: Closed</p>
+        </div>
+        <div>
+            <h4>Location</h4>
+            <p>102 Automotive District, Suite Block B</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Zimus Auto Care. All rights reserved.</p>
+    </div>
+</footer>
+    <!-- JS Script Link -->
+    <script src="js/main.js"></script>
+</body>
+</html>
